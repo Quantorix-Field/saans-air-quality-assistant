@@ -27,12 +27,26 @@ function relativeLuminance([r, g, b]: [number, number, number]): number {
   return 0.2126 * linearize(r) + 0.7152 * linearize(g) + 0.0722 * linearize(b);
 }
 
-function contrast(a: string, b: string): number {
-  const la = relativeLuminance(parseHex(a));
-  const lb = relativeLuminance(parseHex(b));
+function contrastRgb(a: [number, number, number], b: [number, number, number]): number {
+  const la = relativeLuminance(a);
+  const lb = relativeLuminance(b);
   const lighter = Math.max(la, lb);
   const darker = Math.min(la, lb);
   return (lighter + 0.05) / (darker + 0.05);
+}
+
+function contrast(a: string, b: string): number {
+  return contrastRgb(parseHex(a), parseHex(b));
+}
+
+function compositeOver(fgHex: string, bgHex: string, alpha: number): [number, number, number] {
+  const [fr, fg, fb] = parseHex(fgHex);
+  const [br, bg, bb] = parseHex(bgHex);
+  return [
+    fr * alpha + br * (1 - alpha),
+    fg * alpha + bg * (1 - alpha),
+    fb * alpha + bb * (1 - alpha),
+  ];
 }
 
 function extractVar(block: string, name: string): string {
@@ -80,6 +94,12 @@ describe('WCAG contrast – light theme', () => {
   for (const [name, bandColor] of Object.entries(bands)) {
     it(`band ${name} / surface ≥ 3`, () => { expect(contrast(bandColor, surface)).toBeGreaterThanOrEqual(3); });
     it(`band ${name} / bg ≥ 3`, () => { expect(contrast(bandColor, bg)).toBeGreaterThanOrEqual(3); });
+    it(`ink / band ${name} tint (0.35 alpha over bg) ≥ 4.5`, () => {
+      expect(contrastRgb(parseHex(ink), compositeOver(bandColor, bg, 0.35))).toBeGreaterThanOrEqual(4.5);
+    });
+    it(`muted / band ${name} tint (0.35 alpha over bg) ≥ 4.5`, () => {
+      expect(contrastRgb(parseHex(muted), compositeOver(bandColor, bg, 0.35))).toBeGreaterThanOrEqual(4.5);
+    });
   }
 });
 
@@ -111,5 +131,11 @@ describe('WCAG contrast – dark theme', () => {
   for (const [name, bandColor] of Object.entries(bands)) {
     it(`band ${name} / surface ≥ 3`, () => { expect(contrast(bandColor, surface)).toBeGreaterThanOrEqual(3); });
     it(`band ${name} / bg ≥ 3`, () => { expect(contrast(bandColor, bg)).toBeGreaterThanOrEqual(3); });
+    it(`ink / band ${name} tint (0.35 alpha over bg) ≥ 4.5`, () => {
+      expect(contrastRgb(parseHex(ink), compositeOver(bandColor, bg, 0.35))).toBeGreaterThanOrEqual(4.5);
+    });
+    it(`muted / band ${name} tint (0.35 alpha over bg) ≥ 4.5`, () => {
+      expect(contrastRgb(parseHex(muted), compositeOver(bandColor, bg, 0.35))).toBeGreaterThanOrEqual(4.5);
+    });
   }
 });

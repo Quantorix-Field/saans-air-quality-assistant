@@ -1,30 +1,14 @@
+import { BAND_LABELS } from './bandLabels.js';
 import type { BandKey } from './bands.js';
 import type { Action, RuleCategory, RuleId } from './rules.js';
 import type { Language } from './types.js';
+
+export { BAND_LABELS };
 
 export interface RuleText {
   title: string;
   why: string;
 }
-
-export const BAND_LABELS: Record<Language, Record<BandKey, string>> = {
-  en: {
-    good: 'Good',
-    satisfactory: 'Satisfactory',
-    moderate: 'Moderate',
-    poor: 'Poor',
-    veryPoor: 'Very Poor',
-    severe: 'Severe',
-  },
-  hi: {
-    good: 'अच्छा',
-    satisfactory: 'संतोषजनक',
-    moderate: 'मध्यम',
-    poor: 'खराब',
-    veryPoor: 'बहुत खराब',
-    severe: 'गंभीर',
-  },
-};
 
 /** Placeholders: {band} {index} {tier} {from} {to} {hours}. */
 export const RULE_TEXT: Record<Language, Record<RuleId, RuleText>> = {

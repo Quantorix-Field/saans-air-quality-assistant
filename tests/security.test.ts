@@ -47,6 +47,14 @@ describe('Security checks', () => {
     }
   });
 
+  it('no file in src/ imports ruleText or references RULE_TEXT', () => {
+    for (const file of srcFiles) {
+      const content = readFileSync(file, 'utf-8');
+      expect(content, `Found ruleText import in ${file}`).not.toMatch(/\bruleText\b/);
+      expect(content, `Found RULE_TEXT in ${file}`).not.toMatch(/\bRULE_TEXT\b/);
+    }
+  });
+
   it('vercel.json CSP contains default-src \'self\'', () => {
     const vercel = JSON.parse(vercelJson) as {
       headers?: Array<{ headers: Array<{ key: string; value: string }> }>;

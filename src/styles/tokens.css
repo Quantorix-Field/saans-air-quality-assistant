@@ -7,7 +7,7 @@
   --surface: #FFFFFF;
   --surface-2: #EAF1F4;
   --ink: #0B1F2A;
-  --muted: #4A5F6B;
+  --muted: #354854;
   --accent: #0F766E;
   --accent-ink: #FFFFFF;
   --border: #C5D4DB;
@@ -21,9 +21,9 @@
   --band-severe: #7E22CE;
 
   /* Aurora gradient */
-  --aurora-a: #99f6e4;
-  --aurora-b: #818cf8;
-  --aurora-c: #bae6fd;
+  --aurora-base-a: #99f6e4;
+  --aurora-base-b: #818cf8;
+  --aurora-base-c: #bae6fd;
 
   color-scheme: light;
 }
@@ -34,7 +34,7 @@
   --surface: #0E2230;
   --surface-2: #14303F;
   --ink: #E8F1F5;
-  --muted: #9FB4C0;
+  --muted: #BCCED9;
   --accent: #2DD4BF;
   --accent-ink: #04201C;
   --border: #29465A;
@@ -48,9 +48,9 @@
   --band-severe: #C084FC;
 
   /* Aurora gradient */
-  --aurora-a: #2dd4bf40;
-  --aurora-b: #818cf840;
-  --aurora-c: #38bdf840;
+  --aurora-base-a: #2dd4bf40;
+  --aurora-base-b: #818cf840;
+  --aurora-base-c: #38bdf840;
 
   color-scheme: dark;
 }
@@ -62,7 +62,7 @@
     --surface: #0E2230;
     --surface-2: #14303F;
     --ink: #E8F1F5;
-    --muted: #9FB4C0;
+    --muted: #BCCED9;
     --accent: #2DD4BF;
     --accent-ink: #04201C;
     --border: #29465A;
@@ -74,11 +74,33 @@
     --band-very-poor: #F87171;
     --band-severe: #C084FC;
 
-    --aurora-a: #2dd4bf40;
-    --aurora-b: #818cf840;
-    --aurora-c: #38bdf840;
+    --aurora-base-a: #2dd4bf40;
+    --aurora-base-b: #818cf840;
+    --aurora-base-c: #38bdf840;
 
     color-scheme: dark;
+  }
+}
+
+/* ── Aurora base + band tinting ── */
+:root {
+  --aurora-a: var(--aurora-base-a);
+  --aurora-b: var(--aurora-base-b);
+  --aurora-c: var(--aurora-base-c);
+}
+
+:root[data-band="good"] { --band-tint: var(--band-good); }
+:root[data-band="satisfactory"] { --band-tint: var(--band-satisfactory); }
+:root[data-band="moderate"] { --band-tint: var(--band-moderate); }
+:root[data-band="poor"] { --band-tint: var(--band-poor); }
+:root[data-band="veryPoor"] { --band-tint: var(--band-very-poor); }
+:root[data-band="severe"] { --band-tint: var(--band-severe); }
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  :root[data-band] {
+    --aurora-a: color-mix(in srgb, var(--band-tint) 60%, var(--aurora-base-a));
+    --aurora-b: color-mix(in srgb, var(--band-tint) 40%, var(--aurora-base-b));
+    --aurora-c: color-mix(in srgb, var(--band-tint) 50%, var(--aurora-base-c));
   }
 }
 

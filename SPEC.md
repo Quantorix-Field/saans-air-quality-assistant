@@ -13,7 +13,7 @@ P4 Privacy. No accounts, cookies or analytics. Profile and location stay in loca
 P5 Security, accessibility, tests and efficiency are designed in from the start.
 
 ## 3. Stack (fixed)
-Vite + React 18 + TypeScript strict (noUncheckedIndexedAccess, noUnusedLocals, noUnusedParameters); react-router-dom v6; zod; Vitest + Testing Library + jsdom; Playwright + @axe-core/playwright (CI only); ESLint 9 flat config + typescript-eslint strict + react-hooks + jsx-a11y; plain CSS with custom properties (no UI kit, Tailwind or CSS-in-JS); Vercel serverless functions in /api; GitHub Actions. Runtime deps max 5 (react, react-dom, react-router-dom, zod, plus one only if essential). No chart library: charts are hand-written SVG. No CDNs, web fonts or remote images: system font stack, inline SVG icons.
+Vite + React 18 + TypeScript strict (noUncheckedIndexedAccess, noUnusedLocals, noUnusedParameters); react-router-dom v7; zod; Vitest + Testing Library + jsdom; Playwright + @axe-core/playwright (CI only); ESLint 9 flat config + typescript-eslint strict + react-hooks + jsx-a11y; plain CSS with custom properties (no UI kit, Tailwind or CSS-in-JS); Vercel serverless functions in /api; GitHub Actions. Runtime deps max 5 (react, react-dom, react-router-dom, zod, plus one only if essential). No chart library: charts are hand-written SVG. No CDNs, web fonts or remote images: system font stack, inline SVG icons.
 
 ## 4. Layout
 shared/domain/ pure TS, no React, no I/O: types.ts, naqi.ts, bands.ts, dose.ts, risk.ts, windows.ts, rules.ts, impact.ts, assumptions.ts, numberGuard.ts
@@ -22,7 +22,7 @@ shared/domain/advice.ts pure: builds rule context, AI facts and the rule-based s
 server/ openmeteo.ts, gemini.ts, prompts.ts, rateLimit.ts, http.ts
 api/ air.ts, geocode.ts, advice.ts, ask.ts (thin handlers)
 src/ app/ (router, shell), features/ (landing, today, plan, indoor, greener, ask, settings, estimate), ui/ (primitives), i18n/ (en.ts, hi.ts), styles/ (tokens.css, base.css, components.css, motion.css)
-tests/ (unit) and e2e/ (Playwright), .github/workflows/ci.yml, .github/dependabot.yml, SECURITY.md, .env.example, vercel.json, README.md (written last)
+tests/ (unit) and e2e/ (Playwright), .github/workflows/ci.yml, SECURITY.md, .env.example, vercel.json, README.md (written last)
 Files under 250 lines, functions under 40 lines.
 
 ## 5. Data

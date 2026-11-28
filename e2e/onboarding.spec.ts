@@ -4,29 +4,26 @@
  * these tests run in CI.
  */
 import { test, expect, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import {
+  ADVICE_AI_FIXTURE,
+  AIR_FIXTURE,
+  DEFAULT_PROFILE,
+  DELHI_PLACE,
+  SINGLE_POINT_AIR,
+} from './fixtures.js';
 
-const GEOCODE_MOCK = {
-  results: [
-    { name: 'Delhi', region: 'Delhi', country: 'India', lat: 28.61, lon: 77.21 },
-  ],
-};
+const GEOCODE_MOCK = { results: [DELHI_PLACE] };
 
-async function mockApi(page: Page) {
+async function mockApi(page: Page, airBody = AIR_FIXTURE) {
   await page.route('/api/geocode**', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(GEOCODE_MOCK) }),
   );
   await page.route('/api/air**', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        hours: [{ time: '2026-01-01T00:00', pm25: 30, pm10: 50, no2: 20, so2: 10, o3: 40, co: 0.5 }],
-        nowIndex: 0,
-        usAqi: 60,
-        observedAt: '2026-01-01T00:00',
-        dataAgeHours: 0.1,
-      }),
-    }),
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(airBody) }),
+  );
+  await page.route('/api/advice**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ADVICE_AI_FIXTURE) }),
   );
 }
 
@@ -39,8 +36,29 @@ test('full flow: search Delhi -> pick -> profile -> Today shows city and reload 
   await page.getByRole('button', { name: "Save and see today's air" }).click();
 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Today in Delhi');
+  await expect(page.getByText('Poor', { exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Today in Delhi');
+});
+
+test('single-point air shows not-enough-data state without axe violations', async ({ page }) => {
+  await mockApi(page, SINGLE_POINT_AIR);
+  await page.addInitScript(
+    ({ place, profile }) => {
+      localStorage.setItem('saans:place', JSON.stringify(place));
+      localStorage.setItem('saans:profile', JSON.stringify(profile));
+    },
+    { place: DELHI_PLACE, profile: DEFAULT_PROFILE },
+  );
+  await page.goto('/app');
+
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Today in Delhi');
+  await expect(page.getByRole('heading', { level: 2, name: 'Not enough data yet' })).toBeVisible();
+
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
 });
 
 test('keyboard-only completion', async ({ page }) => {
@@ -81,10 +99,13 @@ test('geolocation with granted permission completes step 1', async ({ page, cont
 test('delete my data returns to onboarding', async ({ page }) => {
   await mockApi(page);
   await page.goto('/app');
-  await page.evaluate(() => {
-    localStorage.setItem('saans:place', JSON.stringify({ name: 'Delhi', region: 'Delhi', country: 'India', lat: 28.61, lon: 77.21 }));
-    localStorage.setItem('saans:profile', JSON.stringify({ ageGroup: 'adult', conditions: [], commuteMode: 'metro', hasPurifier: false, hasN95: false, outdoorHours: { start: 5, end: 21 } }));
-  });
+  await page.evaluate(
+    ({ place, profile }) => {
+      localStorage.setItem('saans:place', JSON.stringify(place));
+      localStorage.setItem('saans:profile', JSON.stringify(profile));
+    },
+    { place: DELHI_PLACE, profile: DEFAULT_PROFILE },
+  );
   await page.reload();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Today in Delhi');
 

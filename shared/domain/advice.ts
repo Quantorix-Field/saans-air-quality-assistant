@@ -1,4 +1,5 @@
-import { BAND_LABELS, type RenderedAction, renderAction } from './ruleText.js';
+import { BAND_LABELS } from './bandLabels.js';
+import { type RenderedAction, renderAction } from './ruleText.js';
 import type { BandKey } from './bands.js';
 import { computeNaqi, type NaqiResult } from './naqi.js';
 import { type RuleContext, evaluateRules } from './rules.js';

@@ -37,24 +37,28 @@
   to   { opacity: 1; }
 }
 
+/* Static aurora gradient (always visible, including reduced motion) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 20%, var(--aurora-a), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 70%, var(--aurora-b), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% 90%, var(--aurora-c), transparent 70%);
+  opacity: 0.35;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) {
-    /* Aurora background */
+    /* Aurora drift animation */
     body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 60% 50% at 20% 20%, var(--aurora-a), transparent 70%),
-        radial-gradient(ellipse 50% 60% at 80% 70%, var(--aurora-b), transparent 70%),
-        radial-gradient(ellipse 70% 40% at 50% 90%, var(--aurora-c), transparent 70%);
       animation:
         aurora-drift-a 28s ease-in-out infinite,
         aurora-drift-b 36s ease-in-out infinite,
         aurora-drift-c 44s ease-in-out infinite;
-      opacity: 0.35;
     }
 
     /* Hero reveal */

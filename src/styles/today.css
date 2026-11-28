@@ -1,0 +1,170 @@
+/* Today dashboard styles (under 250 lines) */
+
+@keyframes aqi-ring-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes aqi-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.9; }
+}
+
+.band-good { --band: var(--band-good); }
+.band-satisfactory { --band: var(--band-satisfactory); }
+.band-moderate { --band: var(--band-moderate); }
+.band-poor { --band: var(--band-poor); }
+.band-very-poor { --band: var(--band-very-poor); }
+.band-severe { --band: var(--band-severe); }
+
+.today-section { padding-block: var(--space-8); }
+.today-stack,
+.today-grid { display: flex; flex-direction: column; gap: var(--space-6); }
+
+.today-top {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-6);
+}
+
+.today-header { display: flex; flex-direction: column; gap: var(--space-2); }
+.today-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); color: var(--muted); font-size: var(--text-sm); }
+
+/* AQI Hero Card & Ring */
+.aqi-hero-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  border-top: 4px solid var(--band, var(--border));
+}
+
+.aqi-ring-wrap { display: grid; place-items: center; width: 220px; max-width: 100%; }
+.aqi-ring-svg,
+.aqi-ring-readout { grid-area: 1 / 1; }
+.aqi-ring-svg { width: 100%; height: auto; transform-origin: center; }
+.aqi-ring-track { stroke: var(--surface-2); }
+.aqi-ring-progress { stroke: var(--band, var(--accent)); stroke-dashoffset: 0; }
+
+.aqi-ring-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-1);
+  padding: var(--space-4);
+}
+
+.aqi-ring-caption { font-size: var(--text-xs); color: var(--muted); font-weight: 600; }
+.aqi-ring-number { font-size: var(--text-4xl); font-weight: 800; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.aqi-ring-band { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: 700; color: var(--ink); }
+.aqi-ring-band .band-icon { color: var(--band, var(--accent)); flex-shrink: 0; }
+
+.aqi-hero-details { display: flex; flex-direction: column; gap: var(--space-3); flex: 1 1 200px; min-width: min(200px, 100%); }
+.aqi-dominant { font-weight: 600; }
+.aqi-us-aqi,
+.aqi-tier-meaning { font-size: var(--text-sm); color: var(--muted); }
+.aqi-tier-block { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.aqi-tier-chip { border-color: var(--band, var(--border)); background: var(--surface-2); color: var(--ink); }
+.aqi-partial-note { font-size: var(--text-sm); color: var(--ink); background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); }
+
+/* Dose Card */
+.dose-card { display: flex; flex-direction: column; gap: var(--space-4); justify-content: space-between; }
+.dose-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: var(--space-3); }
+.dose-metric { background: var(--surface-2); border-radius: var(--radius-md); padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); }
+.dose-metric-label { font-size: var(--text-xs); color: var(--muted); font-weight: 600; }
+.dose-metric-value { font-size: var(--text-2xl); font-weight: 800; font-variant-numeric: tabular-nums; }
+.dose-saved { font-weight: 600; color: var(--ink); }
+
+/* Hour Strip & Table */
+.hour-strip-card,
+.advice-card { display: flex; flex-direction: column; gap: var(--space-4); }
+.hour-strip-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.hour-sparkline { display: block; width: 100%; height: auto; }
+.spark-grid { stroke: var(--border); stroke-width: 1; }
+.spark-axis { fill: var(--muted); font-size: 11px; }
+.spark-window { fill: var(--accent); fill-opacity: 0.14; stroke: var(--accent); stroke-width: 1; }
+.spark-window-label,
+.spark-now-label { fill: var(--ink); font-size: 11px; font-weight: 700; }
+.spark-now-line { stroke: var(--muted); stroke-width: 1.5; }
+.spark-line { stroke: var(--accent); }
+.spark-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+
+.hour-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-4); }
+.hour-lists h3,
+.advice-block h3 { font-size: var(--text-base); margin-bottom: var(--space-2); }
+.hour-list { padding-left: var(--space-4); display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); }
+
+.hour-table-wrap { overflow-x: auto; max-width: 100%; }
+.hour-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.hour-table caption { text-align: left; font-weight: 600; margin-bottom: var(--space-2); color: var(--muted); }
+.hour-table th,
+.hour-table td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }
+.hour-row-now { background: var(--surface-2); }
+.band-inline { display: inline-flex; align-items: center; gap: var(--space-1); }
+.band-inline .band-icon { color: var(--band, var(--ink)); flex-shrink: 0; }
+
+/* Advice & Status */
+.advice-source-chip,
+.advice-category-chip { align-self: flex-start; color: var(--ink); border-color: var(--border); background: var(--surface-2); }
+.advice-summary { font-size: var(--text-base); }
+.advice-tips { padding-left: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+.advice-actions { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--space-3); }
+.advice-action-item { background: var(--surface-2); border-radius: var(--radius-md); padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); }
+.advice-medical-note { font-size: var(--text-sm); color: var(--muted); border-top: 1px solid var(--border); padding-top: var(--space-3); }
+.muted-note { font-size: var(--text-sm); color: var(--muted); }
+
+.status-banner,
+.advice-saved-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); border-inline-start: 4px solid var(--accent); }
+.advice-saved-banner { background: var(--surface-2); padding: var(--space-3); border-radius: var(--radius-md); }
+.status-banner-messages { display: flex; flex-direction: column; gap: var(--space-1); }
+.error-state,
+.empty-state-card,
+.advice-error { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+
+/* Skeleton */
+.today-skeleton,
+.advice-skeleton,
+.skeleton-lines { display: flex; flex-direction: column; gap: var(--space-4); }
+.skeleton-hero { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); min-height: 260px; }
+.skeleton-strip { min-height: 240px; }
+.skeleton-advice { min-height: 180px; }
+.skeleton-ring { width: 180px; height: 180px; border-radius: var(--radius-full); background: var(--surface-2); flex-shrink: 0; }
+.skeleton-chart { height: 160px; border-radius: var(--radius-md); background: var(--surface-2); }
+.skeleton-lines { flex: 1 1 200px; }
+.skeleton-line { height: 1rem; border-radius: var(--radius-sm); background: var(--surface-2); }
+.skeleton-wide { width: 90%; }
+.skeleton-mid { width: 65%; }
+.skeleton-short { width: 40%; }
+
+@media (forced-colors: active) {
+  .aqi-ring-track { stroke: GrayText; }
+  .aqi-ring-progress { stroke: Highlight; }
+  .spark-line { stroke: CanvasText; }
+  .spark-dot { fill: CanvasText; stroke: Canvas; }
+  .spark-window { fill: Highlight; fill-opacity: 0.2; stroke: Highlight; }
+  .status-banner,
+  .advice-saved-banner { border-inline-start-color: Highlight; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) {
+    .aqi-ring-progress {
+      animation: aqi-ring-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .aqi-ring-svg {
+      animation: aqi-breathe 5s ease-in-out infinite;
+    }
+    .skeleton-line,
+    .skeleton-ring,
+    .skeleton-chart {
+      animation: skeleton-pulse 1.5s ease-in-out infinite;
+    }
+  }
+}

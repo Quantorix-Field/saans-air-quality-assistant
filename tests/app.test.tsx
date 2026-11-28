@@ -31,11 +31,13 @@ describe('App smoke tests', () => {
     expect(screen.getByRole('heading', { name: /Choose your city/i })).toBeDefined();
   });
 
-  it('renders Today dashboard placeholder when place and profile exist', () => {
+  it('renders Today dashboard when place and profile exist', () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(() => new Promise(() => {}));
     localStorage.setItem('saans:place', JSON.stringify({ name: 'Delhi', region: 'Delhi', country: 'India', lat: 28.61, lon: 77.21 }));
     localStorage.setItem('saans:profile', JSON.stringify({ ageGroup: 'adult', conditions: [], commuteMode: 'metro', hasPurifier: false, hasN95: false, outdoorHours: { start: 5, end: 21 } }));
     renderAt('/app');
     expect(screen.getByRole('heading', { level: 1, name: /Today in Delhi/i })).toBeDefined();
+    vi.restoreAllMocks();
   });
 
   it('renders settings page at /app/settings', () => {

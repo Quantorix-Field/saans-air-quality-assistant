@@ -10,6 +10,7 @@ import {
   DEFAULT_PROFILE,
   DELHI_PLACE,
 } from './fixtures.js';
+import { computeNaqi } from '../shared/domain/naqi.js';
 
 async function seedAppStorage(page: Page, extra?: { lastAirSavedAt?: number }) {
   await page.addInitScript(
@@ -69,10 +70,13 @@ test('renders full Today dashboard on success', async ({ page }) => {
   await expect(page.getByText('Poor', { exact: true })).toBeVisible();
   await expect(page.getByText('Modelled estimate (CAMS), not a ground sensor')).toBeVisible();
   await expect(page.getByText('Updated 00:00')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Going out now vs in your best window' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Going out now vs in your best window', exact: true })).toBeVisible();
   await expect(page.getByText('Written by AI from our verified numbers')).toBeVisible();
-  await expect(page.getByText(/Not medical advice/i)).toBeVisible();
-  await expect(page.locator('html')).toHaveAttribute('data-band', 'poor');
+  const adviceCard = page.getByRole('region', { name: 'Personal guidance' });
+  await expect(adviceCard.getByText(/Not medical advice/i)).toBeVisible();
+  const expectedBand = computeNaqi(AIR_FIXTURE)?.band.key;
+  expect(expectedBand).toBeDefined();
+  await expect(page.locator('html')).toHaveAttribute('data-band', expectedBand!);
 });
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -108,7 +112,7 @@ test('toggles hourly table by keyboard', async ({ page }) => {
   await mockTodayApis(page);
   await page.goto('/app');
 
-  const toggle = page.getByRole('button', { name: 'View as table' });
+  const toggle = page.getByRole('button', { name: 'View as table', exact: true });
   await toggle.focus();
   await page.keyboard.press('Enter');
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
@@ -133,7 +137,7 @@ test('shows advice error with Retry without blocking air ring on /api/advice 500
 
   await expect(page.getByText('Poor', { exact: true })).toBeVisible();
   await expect(page.getByRole('alert')).toContainText(/Server error/i);
-  await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
 });
 
 test('shows stale cached data banner when /api/air fails and saans:last-air is 5h old', async ({ page }) => {

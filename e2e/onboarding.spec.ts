@@ -109,9 +109,9 @@ test('delete my data returns to onboarding', async ({ page }) => {
   await page.reload();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Today in Delhi');
 
-  await page.getByRole('link', { name: 'Settings' }).click();
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Settings');
-  await page.getByRole('button', { name: 'Delete my data' }).click();
+  await page.getByRole('button', { name: 'Delete my data', exact: true }).click();
   await page.locator('dialog[open]').waitFor();
   await page.locator('dialog[open]').getByRole('button', { name: 'Delete', exact: true }).click();
 

@@ -1,6 +1,9 @@
-import type { Theme, TextScale } from './usePreferences.js';
+import type { ChangeEvent } from 'react';
 import type { Language } from '../../../shared/domain/types.js';
+import { useI18n } from '../../i18n/index.js';
+import type { MessageKey } from '../../i18n/index.js';
 import { TEXT_SCALE_VALUES } from './prefs.js';
+import type { TextScale, Theme } from './usePreferences.js';
 
 interface PreferencesControlsProps {
   theme: Theme;
@@ -13,16 +16,16 @@ interface PreferencesControlsProps {
   onLanguage: (l: Language) => void;
 }
 
-const THEMES: { value: Theme; label: string }[] = [
-  { value: 'system', label: 'System' },
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' },
+const THEMES: { value: Theme; labelKey: MessageKey }[] = [
+  { value: 'system', labelKey: 'prefs.theme.system' },
+  { value: 'light', labelKey: 'prefs.theme.light' },
+  { value: 'dark', labelKey: 'prefs.theme.dark' },
 ];
 
 const SCALES = [1, 2, 3, 4] as const;
 
 function handleLanguageChange(
-  e: React.ChangeEvent<HTMLSelectElement>,
+  e: ChangeEvent<HTMLSelectElement>,
   onLanguage: (l: Language) => void,
 ): void {
   const val = e.target.value;
@@ -31,83 +34,99 @@ function handleLanguageChange(
   }
 }
 
-export function PreferencesControls({
-  theme,
-  textScale,
-  motionOff,
-  language,
-  onTheme,
-  onTextScale,
-  onToggleMotion,
-  onLanguage,
-}: PreferencesControlsProps) {
-  const scaleIdx = SCALES.indexOf(textScale);
-
+function ThemeControl({ theme, onTheme }: { theme: Theme; onTheme: (t: Theme) => void }) {
+  const { t } = useI18n();
   return (
-    <div className="footer-prefs">
-      <fieldset style={{ border: 'none', padding: 0 }}>
-        <legend className="visually-hidden">Theme</legend>
-        <div className="segmented-group" role="group" aria-label="Theme">
-          {THEMES.map(({ value, label }) => (
-            <span key={value}>
-              <input
-                type="radio"
-                name="theme"
-                id={`theme-${value}`}
-                value={value}
-                checked={theme === value}
-                onChange={() => onTheme(value)}
-              />
-              <label htmlFor={`theme-${value}`}>{label}</label>
-            </span>
-          ))}
-        </div>
-      </fieldset>
-
-      <div className="text-size-controls" role="group" aria-label="Text size">
-        <button
-          type="button"
-          onClick={() => onTextScale(SCALES[Math.max(0, scaleIdx - 1)] ?? 1)}
-          disabled={textScale === 1}
-        >
-          Smaller text
-        </button>
-        <span
-          aria-live="polite"
-          aria-atomic="true"
-          className="visually-hidden"
-        >
-          Text size {TEXT_SCALE_VALUES[textScale]}
-        </span>
-        <button
-          type="button"
-          onClick={() => onTextScale(SCALES[Math.min(SCALES.length - 1, scaleIdx + 1)] ?? 4)}
-          disabled={textScale === 4}
-        >
-          Larger text
-        </button>
+    <fieldset className="fieldset-plain">
+      <legend className="visually-hidden">{t('prefs.theme')}</legend>
+      <div className="segmented-group">
+        {THEMES.map(({ value, labelKey }) => (
+          <span key={value}>
+            <input
+              type="radio"
+              name="theme"
+              id={`theme-${value}`}
+              value={value}
+              checked={theme === value}
+              onChange={() => onTheme(value)}
+            />
+            <label htmlFor={`theme-${value}`}>{t(labelKey)}</label>
+          </span>
+        ))}
       </div>
+    </fieldset>
+  );
+}
 
-      <div className="language-control">
-        <label htmlFor="lang-select">Language / भाषा</label>
-        <select
-          id="lang-select"
-          value={language}
-          onChange={(e) => handleLanguageChange(e, onLanguage)}
-        >
-          <option value="en">English</option>
-          <option value="hi">हिन्दी</option>
-        </select>
-      </div>
-
+function TextSizeControl({
+  textScale,
+  onTextScale,
+}: {
+  textScale: TextScale;
+  onTextScale: (s: TextScale) => void;
+}) {
+  const { t } = useI18n();
+  const scaleIdx = SCALES.indexOf(textScale);
+  return (
+    <div className="text-size-controls" role="group" aria-label={t('prefs.textSize')}>
       <button
         type="button"
-        className="btn btn-ghost"
-        style={{ padding: 'var(--space-2) var(--space-3)' }}
-        aria-pressed={motionOff}
-        onClick={onToggleMotion}
+        onClick={() => onTextScale(SCALES[Math.max(0, scaleIdx - 1)] ?? 1)}
+        disabled={textScale === 1}
       >
-        {motionOff ? 'Resume animations' : 'Pause animations'}
+        {t('prefs.smaller')}
+      </button>
+      <span aria-live="polite" aria-atomic="true" className="visually-hidden">
+        {t('prefs.textSizeValue', { value: TEXT_SCALE_VALUES[textScale] })}
+      </span>
+      <button
+        type="button"
+        onClick={() => onTextScale(SCALES[Math.min(SCALES.length - 1, scaleIdx + 1)] ?? 4)}
+        disabled={textScale === 4}
+      >
+        {t('prefs.larger')}
+      </button>
+    </div>
+  );
+}
+
+function LanguageControl({
+  language,
+  onLanguage,
+}: {
+  language: Language;
+  onLanguage: (l: Language) => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <div className="language-control">
+      <label htmlFor="lang-select">{t('prefs.language')}</label>
+      <select
+        id="lang-select"
+        value={language}
+        onChange={(e) => handleLanguageChange(e, onLanguage)}
+      >
+        <option value="en" lang="en">English</option>
+        <option value="hi" lang="hi">हिन्दी</option>
+      </select>
+    </div>
+  );
+}
+
+export function PreferencesControls(props: PreferencesControlsProps) {
+  const { t } = useI18n();
+  return (
+    <div className="footer-prefs">
+      <ThemeControl theme={props.theme} onTheme={props.onTheme} />
+      <TextSizeControl textScale={props.textScale} onTextScale={props.onTextScale} />
+      <LanguageControl language={props.language} onLanguage={props.onLanguage} />
+      <button
+        type="button"
+        className="btn btn-ghost btn-compact"
+        aria-pressed={props.motionOff}
+        onClick={props.onToggleMotion}
+      >
+        {props.motionOff ? t('prefs.resume') : t('prefs.pause')}
       </button>
     </div>
   );

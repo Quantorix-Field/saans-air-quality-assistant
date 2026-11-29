@@ -1,0 +1,100 @@
+/* App section navigation: a bottom tab bar on phones, a side rail from 768px. */
+
+.app-content { min-width: 0; }
+
+.app-tabs {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 90;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.app-tabs ul { display: flex; list-style: none; }
+.app-tabs li { flex: 1 1 0; min-width: 0; }
+
+.app-tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 56px;
+  padding: var(--space-2) var(--space-1);
+  border-top: 3px solid transparent;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-tabs a:hover { background: var(--surface-2); color: var(--ink); }
+.app-tabs a:focus-visible { outline-offset: -3px; }
+
+.app-tabs a[aria-current="page"] {
+  color: var(--accent);
+  border-top-color: var(--accent);
+  font-weight: 800;
+}
+
+/* The fixed bar must not hide the end of the footer on phones. */
+body:has(.app-tabs) .site-footer {
+  padding-bottom: calc(var(--space-8) + 64px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .app-layout {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .app-tabs {
+    position: sticky;
+    top: 60px;
+    bottom: auto;
+    inset-inline: auto;
+    z-index: 1;
+    min-height: calc(100dvh - 60px);
+    padding: var(--space-6) var(--space-2);
+    border-top: none;
+    border-inline-end: 1px solid var(--border);
+  }
+
+  .app-tabs ul { flex-direction: column; gap: var(--space-1); }
+
+  .app-tabs a {
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border-top: none;
+    border-inline-start: 3px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+  }
+
+  .app-tabs a[aria-current="page"] {
+    border-inline-start-color: var(--accent);
+    background: var(--surface-2);
+  }
+
+  body:has(.app-tabs) .site-footer { padding-bottom: var(--space-8); }
+}
+
+@media (forced-colors: active) {
+  .app-tabs { background: Canvas; border-color: ButtonText; }
+  .app-tabs a { color: LinkText; }
+  .app-tabs a[aria-current="page"] { border-color: Highlight; }
+}
+
+@media (prefers-contrast: more) {
+  .app-tabs { border-color: var(--ink); }
+  .app-tabs a[aria-current="page"] { text-decoration: underline; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .app-tabs a {
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+}

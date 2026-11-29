@@ -1,5 +1,7 @@
 # SPEC.md: Saans, Urban Air Quality Assistant
 
+> Status: this is the original build brief. The Indoor page, PWA and share button were cut for scope. The README describes what ships.
+
 ## 1. Product
 Saans ("breath") is a free, privacy-first web assistant for people in Indian cities. From a location and a short profile it turns live air-quality data into daily decisions: when to go out, what to do indoors, how to travel, and what each choice changes. All numbers come from tested code. Gemini writes explanations and answers follow-ups using only facts our code supplies.
 Chosen challenge vertical: [Challenge 6] Urban Air Quality Assistant. A smart assistant that suggests low-emission daily routines, indoor air quality hacks and sustainable alternatives tailored to a user's location and lifestyle, and clearly explains the direct impact of their choices.

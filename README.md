@@ -43,6 +43,7 @@ flowchart LR
 - **Today:** AQI ring, band, dominant pollutant, personal tier, 48-hour strip with a table view, dose card, and advice (outdoor, indoor, commute, health, community).
 - **Plan:** pick an activity and duration to see the best windows and the dose saved.
 - **Greener:** compare your commute with a cleaner one: kg CO2e and litres of fuel saved per month, plus the honest change in the PM2.5 you breathe (walking or cycling raises the dose in polluted air, so it suggests the cleanest hour).
+- **How we estimate:** every assumption behind the numbers in English and Hindi, linked from the footer.
 - **Settings:** place, profile, language, theme, text size, "Pause animations".
 
 ## Assumptions

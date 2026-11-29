@@ -1,6 +1,7 @@
 import type { MessageKey } from './index.js';
+import { hiNav } from './hi.nav.js';
 import { hiPages } from './hi.pages.js';
-
+import { hiPlan } from './hi.plan.js';
 /** Hindi dictionary – must have exactly the same keys as the English one. */
 export const hi: Record<MessageKey, string> = {
   'prefs.language': 'भाषा / Language',
@@ -161,4 +162,6 @@ export const hi: Record<MessageKey, string> = {
   'settings.deleteConfirm': 'हटाएं',
   'settings.nav': 'सेटिंग्स',
   ...hiPages,
+  ...hiNav,
+  ...hiPlan,
 };

@@ -15,7 +15,7 @@ export function DoseCard({ dose, hasN95, heading, note }: DoseCardProps) {
 
   return (
     <section className="card dose-card" aria-labelledby="dose-heading">
-            <h2 id="dose-heading">{heading ?? t('today.doseHeading')}</h2>
+                  <h2 id="dose-heading">{heading ?? t('today.doseHeading')}</h2>
       <p className="muted-note">
         {note ?? t(hasN95 ? 'today.doseMaskN95' : 'today.doseEstimateNote')}
       </p>

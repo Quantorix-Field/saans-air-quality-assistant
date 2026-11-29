@@ -14,7 +14,7 @@ export function App() {
       <Routes>
         <Route element={<Shell />}>
           <Route path="/" element={<Landing />} />
-           <Route path="/app" element={<AppLayout />}>
+                     <Route path="/app" element={<AppLayout />}>
             <Route index element={<Today />} />
             <Route path="plan" element={<Plan />} />
             <Route path="settings" element={<Settings />} />

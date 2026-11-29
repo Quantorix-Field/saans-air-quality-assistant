@@ -54,6 +54,7 @@ const GeminiResponseSchema = z.object({
     .min(1),
 });
 
+type GeminiResponse = z.infer<typeof GeminiResponseSchema>;
 type Deps = { fetch: FetchLike; now: () => number; config: GeminiConfig };
 type RequestPayload = {
   system: string;
@@ -61,6 +62,45 @@ type RequestPayload = {
   schema: unknown;
 };
 type Limits = { attemptMs?: number; totalMs?: number };
+
+const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+
+/** The visible answer text, or null if the reply was blocked, cut short or empty. */
+function answerText(data: GeminiResponse): string | null {
+  if (data.promptFeedback?.blockReason) return null;
+  const candidate = data.candidates[0];
+  if (!candidate || candidate.finishReason !== 'STOP') return null;
+  const text = candidate.content.parts
+    .filter((p) => p.thought !== true)
+    .map((p) => p.text ?? '')
+    .join('');
+  return text || null;
+}
+
+async function callModel(
+  deps: Deps,
+  model: string,
+  request: RequestPayload,
+  timeoutMs: number,
+): Promise<string | null> {
+  const response = await deps.fetch(`${API_BASE}${encodeURIComponent(model)}:generateContent`, {
+    method: 'POST',
+    signal: AbortSignal.timeout(timeoutMs),
+    headers: { 'content-type': 'application/json', 'x-goog-api-key': deps.config.key },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: request.system }] },
+      contents: request.contents,
+      generationConfig: {
+        responseMimeType: 'application/json',
+        responseSchema: request.schema,
+        maxOutputTokens: 4096,
+      },
+    }),
+  });
+  if (!response.ok) return null;
+  const parsed = GeminiResponseSchema.safeParse((await response.json()) as unknown);
+  return parsed.success ? answerText(parsed.data) : null;
+}
 
 export async function generateStructured<T>(
   deps: Deps,
@@ -74,48 +114,10 @@ export async function generateStructured<T>(
   for (const model of deps.config.models) {
     const remaining = deadline - deps.now();
     if (remaining < MIN_ATTEMPT_MS) break;
-
-    const timeout = Math.min(attemptMs, remaining);
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-
     try {
-      const response = await deps.fetch(url, {
-        method: 'POST',
-        signal: AbortSignal.timeout(timeout),
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': deps.config.key },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: request.system }] },
-          contents: request.contents,
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema: request.schema,
-            maxOutputTokens: 4096,
-          },
-        }),
-      });
-
-      if (!response.ok) continue;
-
-      const parsed = GeminiResponseSchema.safeParse((await response.json()) as unknown);
-      if (!parsed.success) continue;
-
-      const data = parsed.data;
-      if (data.promptFeedback?.blockReason) continue;
-
-      const candidate = data.candidates[0];
-      if (!candidate || candidate.finishReason !== 'STOP') continue;
-
-      const text = candidate.content.parts
-        .filter((p) => p.thought !== true)
-        .map((p) => p.text ?? '')
-        .join('');
-
-      if (!text) continue;
-
-      const value = parse(text);
-      if (value === null) continue;
-
-      return { value, model };
+      const text = await callModel(deps, model, request, Math.min(attemptMs, remaining));
+      const value = text === null ? null : parse(text);
+      if (value !== null) return { value, model };
     } catch {
       // network error, timeout, etc. - try next model
     }

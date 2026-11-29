@@ -25,9 +25,11 @@ export function translate(
   return text;
 }
 
+export type TFn = (key: MessageKey, params?: Record<string, string>) => string;
+
 interface I18nContextValue {
   language: Language;
-  t: (key: MessageKey, params?: Record<string, string>) => string;
+  t: TFn;
 }
 
 const I18nContext = createContext<I18nContextValue>({

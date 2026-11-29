@@ -38,6 +38,7 @@ export const ProfileSchema = z
 
 /** The request carries the language beside the profile, so the profile there has none. */
 export const ProfileInputSchema = ProfileSchema.omit({ language: true });
+export type ProfileInput = z.infer<typeof ProfileInputSchema>;
 
 export const AdviceRequestSchema = z
   .object({ lat: LatSchema, lon: LonSchema, profile: ProfileInputSchema, language: LanguageSchema })

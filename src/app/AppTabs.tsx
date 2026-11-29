@@ -12,6 +12,7 @@ export const APP_TABS: readonly AppTab[] = [
   { to: '/app', labelKey: 'nav.today' },
     { to: '/app/plan', labelKey: 'nav.plan' },
   { to: '/app/greener', labelKey: 'nav.greener' },
+  { to: '/app/ask', labelKey: 'nav.ask' },
 ];
 
 /** Bottom tab bar on phones, side rail on wide screens (see tabs.css). */

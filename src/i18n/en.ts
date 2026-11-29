@@ -1,3 +1,4 @@
+import { enPages } from './en.pages.js';
 /** English dictionary – the source of truth for all message keys. */
 export const en = {
   'prefs.language': 'Language / भाषा',
@@ -157,4 +158,5 @@ export const en = {
   'settings.deleteCancel': 'Cancel',
   'settings.deleteConfirm': 'Delete',
   'settings.nav': 'Settings',
+  ...enPages,
 } as const;

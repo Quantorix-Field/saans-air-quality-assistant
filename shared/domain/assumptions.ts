@@ -102,7 +102,7 @@ export const ASSUMPTION_LIST: readonly AssumptionEntry[] = [
     note: 'Illustrative averages for a typical trip. They vary by city and grid mix.',
   },
   {
-       id: 'speed',
+    id: 'speed',
     label: 'Travel speed',
     value: 'walk 5, cycle 15, bus 15, car 20, two-wheeler 25, e-two-wheeler 25, metro 30 km/h',
     note: 'Typical door-to-door speeds in city traffic. They turn a distance into minutes, and minutes into the air you breathe in.',

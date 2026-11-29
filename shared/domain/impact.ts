@@ -1,4 +1,4 @@
-import { FUEL, OTHER_KG_PER_KM, WEEKS_PER_MONTH } from './assumptions.js';
+import { FUEL, OTHER_KG_PER_KM, TRAVEL_SPEED_KMH, WEEKS_PER_MONTH } from './assumptions.js';
 import { inhaledDoseUg } from './dose.js';
 import type { Activity, CommuteMode } from './types.js';
 
@@ -74,7 +74,12 @@ export interface CommuteDoseChange {
   deltaUg: number;
 }
 
-/** Fine-particle dose for a day's return trip, same air for both modes. An estimate. */
+/** Fine-particle dose for time spent travelling by one mode, without a mask. Seated modes breathe at the resting rate. */
+function modeDoseUg(pm25: number, minutes: number, mode: CommuteMode, isChild: boolean): number {
+  return inhaledDoseUg({ pm25, activity: activityForMode(mode), minutes, mask: 'none', isChild });
+}
+
+/** Fine-particle dose for a day's return trip, same air and same time for both modes. An estimate. */
 export function commuteDoseChange(
   pm25: number,
   minutesOneWay: number,
@@ -82,9 +87,34 @@ export function commuteDoseChange(
   to: CommuteMode,
   isChild = false,
 ): CommuteDoseChange {
-  const dose = (mode: CommuteMode): number =>
-    inhaledDoseUg({ pm25, activity: activityForMode(mode), minutes: minutesOneWay * 2, mask: 'none', isChild });
-  const fromUg = dose(from);
-  const toUg = dose(to);
+  const fromUg = modeDoseUg(pm25, minutesOneWay * 2, from, isChild);
+  const toUg = modeDoseUg(pm25, minutesOneWay * 2, to, isChild);
   return { fromUg, toUg, deltaUg: round1(toUg - fromUg) };
+}
+
+/** Whole minutes for a one-way trip at typical city speeds. Zero when there is no trip. */
+export function tripMinutes(km: number, mode: CommuteMode): number {
+  const speed = TRAVEL_SPEED_KMH[mode];
+  return speed > 0 ? Math.round((clamp(km, 0, 200) / speed) * 60) : 0;
+}
+
+export interface CommuteTripDose extends CommuteDoseChange {
+  /** Minutes for one way by the current mode and by the new one. */
+  fromMinutes: number;
+  toMinutes: number;
+}
+
+/** Dose for a day's return trip over the same distance, with each mode taking its own time. An estimate. */
+export function commuteTripDose(
+  pm25: number,
+  km: number,
+  from: CommuteMode,
+  to: CommuteMode,
+  isChild = false,
+): CommuteTripDose {
+  const fromMinutes = tripMinutes(km, from);
+  const toMinutes = tripMinutes(km, to);
+  const fromUg = modeDoseUg(pm25, fromMinutes * 2, from, isChild);
+  const toUg = modeDoseUg(pm25, toMinutes * 2, to, isChild);
+  return { fromUg, toUg, deltaUg: round1(toUg - fromUg), fromMinutes, toMinutes };
 }

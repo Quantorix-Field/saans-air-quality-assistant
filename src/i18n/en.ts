@@ -1,3 +1,4 @@
+import { enEstimate } from './en.estimate.js';
 import { enGreener } from './en.greener.js';
 import { enNav } from './en.nav.js';
 import { enPages } from './en.pages.js';
@@ -164,5 +165,6 @@ export const en = {
   ...enPages,
   ...enNav,
     ...enPlan,
-  ...enGreener,
+    ...enGreener,
+  ...enEstimate,
 } as const;

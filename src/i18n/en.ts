@@ -1,3 +1,4 @@
+import { enGreener } from './en.greener.js';
 import { enNav } from './en.nav.js';
 import { enPages } from './en.pages.js';
 import { enPlan } from './en.plan.js';
@@ -162,5 +163,6 @@ export const en = {
   'settings.nav': 'Settings',
   ...enPages,
   ...enNav,
-  ...enPlan,
+    ...enPlan,
+  ...enGreener,
 } as const;

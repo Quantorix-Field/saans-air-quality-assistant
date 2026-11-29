@@ -1,4 +1,5 @@
 import type { MessageKey } from './index.js';
+import { hiEstimate } from './hi.estimate.js';
 import { hiGreener } from './hi.greener.js';
 import { hiNav } from './hi.nav.js';
 import { hiPages } from './hi.pages.js';
@@ -164,6 +165,7 @@ export const hi: Record<MessageKey, string> = {
   'settings.nav': 'सेटिंग्स',
   ...hiPages,
   ...hiNav,
-    ...hiPlan,
+  ...hiPlan,
   ...hiGreener,
+  ...hiEstimate,
 };

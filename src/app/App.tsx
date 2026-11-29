@@ -1,7 +1,9 @@
 import { Routes, Route } from 'react-router-dom';
+import { AppLayout } from './AppLayout.js';
 import { Shell } from './Shell.js';
 import { AppStateProvider } from './AppState.js';
 import { Landing } from '../features/landing/Landing.js';
+import { Plan } from '../features/plan/Plan.js';
 import { Today } from '../features/today/Today.js';
 import { Settings } from '../features/settings/Settings.js';
 import { NotFound } from '../features/not-found/NotFound.js';
@@ -12,8 +14,11 @@ export function App() {
       <Routes>
         <Route element={<Shell />}>
           <Route path="/" element={<Landing />} />
-          <Route path="/app" element={<Today />} />
-          <Route path="/app/settings" element={<Settings />} />
+           <Route path="/app" element={<AppLayout />}>
+            <Route index element={<Today />} />
+            <Route path="plan" element={<Plan />} />
+            <Route path="settings" element={<Settings />} />
+          </Route>
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

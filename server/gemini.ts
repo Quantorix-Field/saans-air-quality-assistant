@@ -97,9 +97,20 @@ async function callModel(
       },
     }),
   });
-  if (!response.ok) return null;
+  if (!response.ok) {
+    console.warn(`gemini ${model} http ${String(response.status)}`);
+    return null;
+  }
   const parsed = GeminiResponseSchema.safeParse((await response.json()) as unknown);
-  return parsed.success ? answerText(parsed.data) : null;
+  if (!parsed.success) {
+    console.warn(`gemini ${model} unexpected response shape`);
+    return null;
+  }
+  const text = answerText(parsed.data);
+  if (text === null) {
+    console.warn(`gemini ${model} no usable text, finish ${String(parsed.data.candidates[0]?.finishReason)}`);
+  }
+  return text;
 }
 
 export async function generateStructured<T>(
@@ -118,8 +129,9 @@ export async function generateStructured<T>(
       const text = await callModel(deps, model, request, Math.min(attemptMs, remaining));
       const value = text === null ? null : parse(text);
       if (value !== null) return { value, model };
+      if (text !== null) console.warn(`gemini ${model} answer rejected by the checks`);
     } catch {
-      // network error, timeout, etc. - try next model
+      console.warn(`gemini ${model} request failed or timed out`);
     }
   }
 

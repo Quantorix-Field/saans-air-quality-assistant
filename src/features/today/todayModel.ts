@@ -82,7 +82,7 @@ function mapNext24Hours(air: AirResponse, language: Language): NextHourPoint[] {
   });
 }
 
-function mapWindow(pick: WindowPick, todayDate: string): TodayWindow {
+export function mapWindow(pick: WindowPick, todayDate: string): TodayWindow {
   return {
     startIndex: pick.startIndex,
     endIndex: pick.endIndex,
@@ -94,7 +94,7 @@ function mapWindow(pick: WindowPick, todayDate: string): TodayWindow {
   };
 }
 
-function mapWorst(pick: HourPick, todayDate: string): TodayWorstHour {
+export function mapWorst(pick: HourPick, todayDate: string): TodayWorstHour {
   return {
     index: pick.index,
     date: pick.date,

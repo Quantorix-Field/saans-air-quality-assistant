@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent, act, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { App } from '../src/app/App.js';
@@ -62,16 +62,27 @@ afterEach(() => {
 });
 
 describe('Landing', () => {
+  function heroSection(): HTMLElement {
+    const hero = document.getElementById('hero-heading')?.closest('section');
+    if (!hero) throw new Error('hero section not found');
+    return hero;
+  }
+
   it('keeps the English copy', () => {
     renderPage('en', <Landing />);
     expect(screen.getByRole('heading', { level: 1, name: /Know your air/ })).toBeDefined();
-    expect(screen.getByRole('link', { name: 'Check air quality now' })).toBeDefined();
+    expect(
+      within(heroSection()).getByRole('link', { name: 'Check air quality now' }),
+    ).toBeDefined();
+    expect(screen.getAllByRole('link', { name: 'Check air quality now' })).toHaveLength(2);
   });
 
   it('shows Hindi copy', () => {
     renderPage('hi', <Landing />);
     expect(screen.getByRole('heading', { level: 1, name: /अपनी हवा को जानिए/ })).toBeDefined();
-    expect(screen.getByRole('link', { name: 'अभी वायु गुणवत्ता देखें' })).toBeDefined();
+    expect(
+      within(heroSection()).getByRole('link', { name: 'अभी वायु गुणवत्ता देखें' }),
+    ).toBeDefined();
     expect(screen.queryByText(en['landing.faq.heading'])).toBeNull();
     expect(screen.getByText(hi['landing.faq.heading'])).toBeDefined();
   });

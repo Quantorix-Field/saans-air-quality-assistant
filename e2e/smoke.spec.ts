@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const ROUTES = ['/', '/app', '/app/plan', '/app/greener', '/app/settings'] as const;
+const ROUTES = ['/', '/estimate', '/app', '/app/plan', '/app/greener', '/app/settings'] as const;
 const COLOR_SCHEMES = ['light', 'dark'] as const;
 
 for (const route of ROUTES) {

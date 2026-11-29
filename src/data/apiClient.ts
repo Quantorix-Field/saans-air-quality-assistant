@@ -37,17 +37,22 @@ export function clearApiCache(): void {
 const TTL_AIR = 10 * 60 * 1000;
 const TTL_GEOCODE = 60 * 60 * 1000;
 const REQUEST_TIMEOUT = 12_000;
+/** The AI endpoints may wait for Gemini: the server allows up to 50 s in total. */
+const AI_REQUEST_TIMEOUT = 55_000;
+
+function timeoutFor(url: string): number {
+  return url.includes('/api/advice') || url.includes('/api/ask') ? AI_REQUEST_TIMEOUT : REQUEST_TIMEOUT;
+}
 
 function getTtl(url: string): number {
   if (url.includes('/api/geocode')) return TTL_GEOCODE;
   return TTL_AIR;
 }
 
-function chainAbort(caller: AbortSignal | undefined): AbortController {
+function chainAbort(caller: AbortSignal | undefined, timeoutMs: number): AbortController {
   const internal = new AbortController();
 
-  const timeoutId = setTimeout(() => internal.abort(new Error('timeout')), REQUEST_TIMEOUT);
-
+  const timeoutId = setTimeout(() => internal.abort(new Error('timeout')), timeoutMs);
   if (caller) {
     if (caller.aborted) {
       clearTimeout(timeoutId);
@@ -84,7 +89,7 @@ async function doFetch<T>(
   schema: z.ZodType<T>,
   callerSignal: AbortSignal | undefined,
 ): Promise<T> {
-  const internal = chainAbort(callerSignal);
+  const internal = chainAbort(callerSignal, timeoutFor(url));
 
   let res: Response;
   try {

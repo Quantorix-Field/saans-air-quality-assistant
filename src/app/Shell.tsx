@@ -13,6 +13,7 @@ const TITLE_KEYS: Record<string, MessageKey> = {
   '/app/plan': 'shell.title.plan',
   '/estimate': 'shell.title.estimate',
   '/app/greener': 'shell.title.greener',
+  '/app/ask': 'shell.title.ask',
   '/app/settings': 'shell.title.settings',
 };
 

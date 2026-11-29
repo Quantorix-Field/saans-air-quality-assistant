@@ -19,6 +19,7 @@
 | Script injection (XSS) | CSP `default-src 'self'` and `script-src 'self'`; no inline scripts or style attributes (a test enforces this); no `dangerouslySetInnerHTML` (a test enforces this); AI text is plain text. |
 | Clickjacking | `frame-ancestors 'none'`. |
 | Prompt injection through the question or history | The system prompt treats user text as data; control characters are stripped; answers are zod-validated. |
+| Abuse of the Ask Saans endpoint | `/api/ask` validates the question (400 characters) and the history (6 turns, 800 characters each) with zod, and is rate limited like the other endpoints. The question is sent and shown as plain text. |
 | Made-up numbers from the AI | `numberGuard` rejects any answer with a number that is not in the facts the server computed. The rule-based advice is returned instead. |
 | Client sends fake air numbers | The server fetches the air data itself and never reads client-supplied numbers. |
 | Oversized or malformed requests | POST with `application/json` only, 8 KB cap checked while streaming, UTF-8 and JSON checks, strict schemas, `405`, `413`, `415` and `400` responses. |

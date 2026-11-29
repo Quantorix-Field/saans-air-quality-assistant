@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom';
 import { AppLayout } from './AppLayout.js';
 import { Shell } from './Shell.js';
 import { AppStateProvider } from './AppState.js';
+import { AskRoute } from './AskRoute.js';
 import { Landing } from '../features/landing/Landing.js';
 import { Estimate } from '../features/estimate/Estimate.js';
 import { Greener } from '../features/greener/Greener.js';
@@ -21,6 +22,7 @@ export function App() {
             <Route index element={<Today />} />
             <Route path="plan" element={<Plan />} />
             <Route path="greener" element={<Greener />} />
+            <Route path="ask" element={<AskRoute />} />
             <Route path="settings" element={<Settings />} />
           </Route>
           <Route path="*" element={<NotFound />} />

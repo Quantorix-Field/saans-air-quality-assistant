@@ -1,4 +1,6 @@
+import { enNav } from './en.nav.js';
 import { enPages } from './en.pages.js';
+import { enPlan } from './en.plan.js';
 /** English dictionary – the source of truth for all message keys. */
 export const en = {
   'prefs.language': 'Language / भाषा',
@@ -159,4 +161,6 @@ export const en = {
   'settings.deleteConfirm': 'Delete',
   'settings.nav': 'Settings',
   ...enPages,
+  ...enNav,
+  ...enPlan,
 } as const;

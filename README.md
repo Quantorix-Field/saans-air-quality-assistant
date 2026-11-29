@@ -21,7 +21,7 @@ Saans ("breath") is a free, privacy-first web assistant for people in Indian cit
 4. A **personal tier** shifts the band up for children, seniors, pregnancy and asthma or heart conditions (capped at +2). It is a precaution heuristic, not a clinical score.
 5. **Exposure dose** = PM2.5 x breathing rate x minutes x mask factor, compared with the WHO 2021 guideline.
 6. **Best windows** rank the cleanest contiguous slots inside the user's allowed hours. The Plan page shows the dose now versus the dose in the best window.
-7. `/api/advice` rebuilds the facts on the server (it never trusts client numbers), asks Gemini for a short summary in the chosen language, and rejects any answer that contains a number that is not in the facts (`numberGuard`). On any failure it returns the rule-based advice.
+7. `/api/advice` rebuilds the facts on the server (it never trusts client numbers), asks Gemini for a short summary in the chosen language, and rejects any answer that contains a number that is not in the facts (`numberGuard`). On any failure it returns the rule-based advice. `/api/ask` works the same way for the Ask Saans page.
 
 ```mermaid
 flowchart LR
@@ -43,6 +43,7 @@ flowchart LR
 - **Today:** AQI ring, band, dominant pollutant, personal tier, 48-hour strip with a table view, dose card, and advice (outdoor, indoor, commute, health, community).
 - **Plan:** pick an activity and duration to see the best windows and the dose saved.
 - **Greener:** compare your commute with a cleaner one: kg CO2e and litres of fuel saved per month, plus the honest change in the PM2.5 you breathe (walking or cycling raises the dose in polluted air, so it suggests the cleanest hour).
+- **Ask Saans:** ask a question about today's air; the answer uses the same server-built facts, the same number guard and the same rule-based fallback as the advice.
 - **How we estimate:** every assumption behind the numbers in English and Hindi, linked from the footer.
 - **Settings:** place, profile, language, theme, text size, "Pause animations".
 
@@ -60,7 +61,7 @@ flowchart LR
 
 - The rate limiter is in memory, so on serverless hosting it limits bursts per warm instance, not globally (see `SECURITY.md`).
 - Gemini output depends on the model; the number guard and the rule-based fallback keep the numbers safe.
-- `/api/ask` (follow-up questions) is implemented and tested on the server; this version has no chat screen for it yet.
+- Ask Saans answers one question at a time, sends only the last 6 turns and does not save the conversation.
 
 ## Testing
 
@@ -80,5 +81,14 @@ Strict CSP (self only, no inline scripts or styles), HSTS, `nosniff`, no referre
 
 ```bash
 npm ci
-npm run dev          # Vite dev server (UI only; the /api functions run on Vercel)
-npm run typecheck && npm
+npm run dev                  # Vite dev server (UI only; the /api functions run on Vercel)
+npm run typecheck && npm run lint && npm test
+npm run build && npm run test:e2e   # Playwright + axe (run `npx playwright install chromium` once)
+```
+
+## Deploy
+
+Import the repository in Vercel (framework preset: Vite). The `api/*.ts` files are the serverless functions. Set these environment variables in the Vercel project (see `.env.example`; never commit a key):
+
+- `GEMINI_API_KEY`: required for AI explanations. Without it the app still works and returns rule-based advice.
+- `GEMINI_MODEL` and `GEMINI_FALLBACK_MODELS`: optional model ids.

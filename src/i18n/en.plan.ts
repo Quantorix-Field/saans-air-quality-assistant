@@ -25,5 +25,5 @@ export const enPlan = {
   'plan.doseSame': 'Going out now is about as clean as your best window.',
   'plan.noDose': 'A current PM2.5 reading and a clean window are needed to estimate your dose.',
   'plan.exerciseNote':
-    'Cycling and running make you breathe in several times more air than walking, so the same air gives you a bigger dose.',
+    'Cycling and running make you breathe in noticeably more air than walking, so the same air gives you a bigger dose.',
 } as const;

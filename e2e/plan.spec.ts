@@ -90,6 +90,8 @@ test('moves between Today and Plan with the tab bar', async ({ page }) => {
   await expect(tabs.getByRole('link', { name: 'Plan', exact: true })).toHaveAttribute('aria-current', 'page');
   await expect(page).toHaveTitle('Plan – Saans');
 
+    // The shell moves focus to <main> shortly after a route change; wait for it before using the keyboard.
+  await expect(page.locator('#main')).toBeFocused();
   const today = tabs.getByRole('link', { name: 'Today', exact: true });
   await today.focus();
   await page.keyboard.press('Enter');

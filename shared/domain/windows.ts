@@ -46,31 +46,30 @@ export function dayOffset(today: string, date: string): number {
   return Math.round((toUtc(date) - toUtc(today)) / 86_400_000);
 }
 
-/** The cleanest non-overlapping windows from the current hour onwards, cleanest first. */
-export function findWindows(
+/** Sum of PM2.5 over a block, or null if any hour is missing or outside the allowed hours. */
+function blockSum(block: readonly HourlyPoint[], startHour: number, endHour: number): number | null {
+  let sum = 0;
+  for (const point of block) {
+    const hour = hourOf(point.time);
+    if (point.pm25 === null || !(hour >= startHour && hour < endHour)) return null;
+    sum += point.pm25;
+  }
+  return sum;
+}
+
+function candidateWindows(
   hours: readonly HourlyPoint[],
   nowIndex: number,
+  length: number,
   options: WindowOptions,
 ): WindowPick[] {
-  const length = windowLengthHours(options.durationMinutes);
-  const limit = options.maxResults ?? 3;
   const candidates: WindowPick[] = [];
-
   for (let start = Math.max(0, nowIndex); start + length <= hours.length; start += 1) {
     const block = hours.slice(start, start + length);
-    let sum = 0;
-    let allowed = true;
-    for (const point of block) {
-      const hour = hourOf(point.time);
-      if (point.pm25 === null || !(hour >= options.startHour && hour < options.endHour)) {
-        allowed = false;
-        break;
-      }
-      sum += point.pm25;
-    }
+    const sum = blockSum(block, options.startHour, options.endHour);
     const first = block[0];
     const last = block[length - 1];
-    if (!allowed || !first || !last) continue;
+    if (sum === null || !first || !last) continue;
     candidates.push({
       startIndex: start,
       endIndex: start + length - 1,
@@ -80,6 +79,18 @@ export function findWindows(
       meanPm25: round1(sum / length),
     });
   }
+  return candidates;
+}
+
+/** The cleanest non-overlapping windows from the current hour onwards, cleanest first. */
+export function findWindows(
+  hours: readonly HourlyPoint[],
+  nowIndex: number,
+  options: WindowOptions,
+): WindowPick[] {
+  const length = windowLengthHours(options.durationMinutes);
+  const limit = options.maxResults ?? 3;
+  const candidates = candidateWindows(hours, nowIndex, length, options);
 
   candidates.sort((a, b) => a.meanPm25 - b.meanPm25 || a.startIndex - b.startIndex);
   const picked: WindowPick[] = [];

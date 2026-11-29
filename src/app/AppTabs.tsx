@@ -10,7 +10,8 @@ interface AppTab {
 /** The app sections in tab order. A section is added here when its page exists. */
 export const APP_TABS: readonly AppTab[] = [
   { to: '/app', labelKey: 'nav.today' },
-  { to: '/app/plan', labelKey: 'nav.plan' },
+    { to: '/app/plan', labelKey: 'nav.plan' },
+  { to: '/app/greener', labelKey: 'nav.greener' },
 ];
 
 /** Bottom tab bar on phones, side rail on wide screens (see tabs.css). */

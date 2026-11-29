@@ -1,6 +1,8 @@
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
+import './styles/controls.css';
+import './styles/blocks.css';
 import './styles/pages.css';
 import './styles/motion.css';
 import './styles/forms.css';

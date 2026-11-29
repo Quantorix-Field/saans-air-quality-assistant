@@ -1,13 +1,10 @@
 import { useEffect } from 'react';
-import type { z } from 'zod';
 import type { BandKey } from '../../../shared/domain/bands.js';
-import type { Place } from '../../../shared/schemas.js';
-import { ProfileInputSchema } from '../../../shared/schemas.js';
-import { useAppState } from '../../app/AppState.js';
+import type { Place, ProfileInput } from '../../../shared/schemas.js';
+import { SetupGate } from '../../app/SetupGate.js';
 import { useAdvice } from '../../data/useAdvice.js';
 import { useAir } from '../../data/useAir.js';
 import { useI18n } from '../../i18n/index.js';
-import { Onboarding } from '../onboarding/Onboarding.js';
 import { AdviceCard } from './AdviceCard.js';
 import { AqiRing } from './AqiRing.js';
 import { DoseCard } from './DoseCard.js';
@@ -15,8 +12,6 @@ import { HourStrip } from './HourStrip.js';
 import { NoAirErrorState, NotEnoughDataState, StatusBanner } from './StatusBanner.js';
 import { buildTodayModel, type TodayModel, type TodayProfile } from './todayModel.js';
 import { TodaySkeleton } from './TodaySkeleton.js';
-
-type ProfileInput = z.infer<typeof ProfileInputSchema>;
 
 function useBandAttribute(bandKey: BandKey | undefined): void {
   useEffect(() => {
@@ -101,14 +96,7 @@ function TodayView({ place, profile }: { place: Place; profile: ProfileInput }) 
   );
 }
 
+/** The Today dashboard, or onboarding until a place and a profile are saved. */
 export function Today() {
-  const { place, profile, setPlace, setProfile } = useAppState();
-
-  if (place && profile) return <TodayView place={place} profile={profile} />;
-
-  const handleComplete = (p: Place, prof: ProfileInput): void => {
-    setPlace(p);
-    setProfile(prof);
-  };
-  return <Onboarding onComplete={handleComplete} initialPlace={place} initialProfile={profile} />;
+  return <SetupGate>{(place, profile) => <TodayView place={place} profile={profile} />}</SetupGate>;
 }

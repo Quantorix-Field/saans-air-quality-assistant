@@ -21,7 +21,7 @@ shared/schemas.ts zod schemas used by client and server
 shared/domain/advice.ts pure: builds rule context, AI facts and the rule-based summary from air data and a profile.
 server/ openmeteo.ts, gemini.ts, prompts.ts, rateLimit.ts, http.ts
 api/ air.ts, geocode.ts, advice.ts, ask.ts (thin handlers)
-src/ app/ (router, shell), features/ (landing, today, plan, indoor, greener, ask, settings, estimate), ui/ (primitives), i18n/ (en.ts, hi.ts), styles/ (tokens.css, base.css, components.css, motion.css)
+src/ app/ (router, shell), features/ (landing, today, plan, indoor, greener, ask, settings, estimate), ui/ (primitives), i18n/ (en.ts, hi.ts), styles/ (tokens.css, base.css, components.css, controls.css, blocks.css, pages.css, motion.css, forms.css, today.css; every file under 250 lines)
 tests/ (unit) and e2e/ (Playwright), .github/workflows/ci.yml, SECURITY.md, .env.example, vercel.json, README.md (written last)
 Files under 250 lines, functions under 40 lines.
 

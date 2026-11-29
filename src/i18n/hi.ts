@@ -1,4 +1,5 @@
 import type { MessageKey } from './index.js';
+import { hiAsk } from './hi.ask.js';
 import { hiEstimate } from './hi.estimate.js';
 import { hiGreener } from './hi.greener.js';
 import { hiNav } from './hi.nav.js';
@@ -168,4 +169,5 @@ export const hi: Record<MessageKey, string> = {
   ...hiPlan,
   ...hiGreener,
   ...hiEstimate,
+  ...hiAsk,
 };

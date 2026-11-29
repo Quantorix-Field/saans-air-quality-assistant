@@ -1,4 +1,4 @@
-import type { Activity, Mask } from './types.js';
+import type { Activity, CommuteMode, Mask } from './types.js';
 
 /**
  * Every constant behind an estimate lives here, with a plain-language note.
@@ -44,6 +44,20 @@ export const OTHER_KG_PER_KM = {
   workFromHome: 0,
 } as const;
 
+/** Typical door-to-door speeds in city traffic, km/h. They turn a distance into minutes spent breathing. */
+export const TRAVEL_SPEED_KMH: Record<CommuteMode, number> = {
+  walk: 5,
+  cycle: 15,
+  twoWheeler: 25,
+  carPetrol: 20,
+  carDiesel: 20,
+  bus: 15,
+  metro: 30,
+  eTwoWheeler: 25,
+  /** No trip, so no travel time. */
+  workFromHome: 0,
+};
+
 export const WEEKS_PER_MONTH = 52 / 12;
 
 /** Data older than this many hours is called out as stale. */
@@ -86,6 +100,12 @@ export const ASSUMPTION_LIST: readonly AssumptionEntry[] = [
     label: 'Public transport and electric',
     value: 'bus 0.05, metro 0.03, electric two-wheeler 0.02 kg CO2e per passenger-km',
     note: 'Illustrative averages for a typical trip. They vary by city and grid mix.',
+  },
+  {
+        id: 'speed',
+    label: 'Travel speed',
+    value: 'walk 5, cycle 15, bus 15, car 20, two-wheeler 25, e-two-wheeler 25, metro 30 km/h',
+    note: 'Typical door-to-door speeds in city traffic. They turn a distance into minutes, and minutes into the air you breathe in.',
   },
   {
     id: 'index',

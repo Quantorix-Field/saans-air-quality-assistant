@@ -40,6 +40,23 @@ describe('App smoke tests', () => {
     vi.restoreAllMocks();
   });
 
+    it('asks for a city at /app/plan until a place and profile exist', () => {
+    renderAt('/app/plan');
+    expect(screen.getByRole('heading', { name: /Choose your city/i })).toBeDefined();
+    expect(screen.queryByRole('group', { name: 'What will you do?' })).toBeNull();
+  });
+
+  it('renders the Plan page at /app/plan with its tab current and its title set', () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(() => new Promise(() => {}));
+    localStorage.setItem('saans:place', JSON.stringify({ name: 'Delhi', region: 'Delhi', country: 'India', lat: 28.61, lon: 77.21 }));
+    localStorage.setItem('saans:profile', JSON.stringify({ ageGroup: 'adult', conditions: [], commuteMode: 'metro', hasPurifier: false, hasN95: false, outdoorHours: { start: 5, end: 21 } }));
+    renderAt('/app/plan');
+    expect(screen.getByRole('heading', { level: 1, name: 'Plan your outing in Delhi' })).toBeDefined();
+    expect(screen.getByRole('link', { name: 'Plan' }).getAttribute('aria-current')).toBe('page');
+    expect(document.title).toBe('Plan – Saans');
+    vi.restoreAllMocks();
+  });
+
   it('renders settings page at /app/settings', () => {
     renderAt('/app/settings');
     expect(screen.getByRole('heading', { level: 1, name: /Settings/i })).toBeDefined();

@@ -104,13 +104,11 @@ function TodayView({ place, profile }: { place: Place; profile: ProfileInput }) 
 export function Today() {
   const { place, profile, setPlace, setProfile } = useAppState();
 
-  if (!place || !profile) {
-    function handleComplete(p: Place, prof: ProfileInput) {
-      setPlace(p);
-      setProfile(prof);
-    }
-    return <Onboarding onComplete={handleComplete} initialPlace={place} initialProfile={profile} />;
-  }
+  if (place && profile) return <TodayView place={place} profile={profile} />;
 
-  return <TodayView place={place} profile={profile} />;
+  const handleComplete = (p: Place, prof: ProfileInput): void => {
+    setPlace(p);
+    setProfile(prof);
+  };
+  return <Onboarding onComplete={handleComplete} initialPlace={place} initialProfile={profile} />;
 }

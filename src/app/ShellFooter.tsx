@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { PreferencesControls } from '../features/preferences/PreferencesControls.js';
 import type { usePreferences } from '../features/preferences/usePreferences.js';
 import { useI18n } from '../i18n/index.js';
@@ -31,6 +32,9 @@ export function ShellFooter({ controls }: ShellFooterProps) {
             {t('shell.attribution.after')}
           </p>
           <p>{t('shell.disclaimer')}</p>
+          <p>
+            <Link to="/estimate">{t('estimate.title')}</Link>
+          </p>
         </div>
       </div>
     </footer>

@@ -1,0 +1,33 @@
+/** English strings for the "How we estimate" page. The assumption texts are kept equal to ASSUMPTION_LIST by a test. */
+export const enEstimate = {
+  'estimate.title': 'How we estimate',
+  'estimate.lead':
+    'Every number in Saans comes from tested code, never from the AI. These are the assumptions behind the estimates, so you can check them.',
+  'estimate.assumptionsHeading': 'Assumptions behind the numbers',
+  'estimate.who.label': 'WHO 24-hour guideline',
+  'estimate.who.value': 'PM2.5 15 ug/m3, PM10 45 ug/m3',
+  'estimate.who.note': 'WHO Global Air Quality Guidelines, 2021. Used to say how many times higher the air is.',
+  'estimate.breathing.label': 'Air breathed per minute',
+  'estimate.breathing.value': 'rest 8, walk 20, cycle 35, run 50 litres',
+  'estimate.breathing.note': 'Typical adult values, rounded. Children are scaled by 0.6. Your own figures will differ.',
+  'estimate.mask.label': 'Mask effect on fine particles',
+  'estimate.mask.value': 'N95 lets 30% through, surgical 80%, cloth 85%',
+  'estimate.mask.note': 'Assumes a well-fitted mask. A loose mask protects much less. Cloth and surgical masks filter fine PM poorly.',
+  'estimate.fuel.label': 'Fuel and CO2',
+  'estimate.fuel.value': 'petrol 2.31, diesel 2.68 kg CO2 per litre; car 15 km/L, two-wheeler 45 km/L',
+  'estimate.fuel.note': 'Round numbers for typical vehicles in India. Real figures depend on the vehicle and traffic.',
+  'estimate.transit.label': 'Public transport and electric',
+  'estimate.transit.value': 'bus 0.05, metro 0.03, electric two-wheeler 0.02 kg CO2e per passenger-km',
+  'estimate.transit.note': 'Illustrative averages for a typical trip. They vary by city and grid mix.',
+  'estimate.speed.label': 'Travel speed',
+  'estimate.speed.value': 'walk 5, cycle 15, bus 15, car 20, two-wheeler 25, e-two-wheeler 25, metro 30 km/h',
+  'estimate.speed.note': 'Typical door-to-door speeds in city traffic. They turn a distance into minutes, and minutes into the air you breathe in.',
+  'estimate.index.label': 'Air quality index',
+  'estimate.index.value': 'CPCB National AQI, computed from modelled data',
+  'estimate.index.note': 'Uses 24-hour averages (8-hour for ozone and CO) from the model. Official figures use ground sensors and can differ.',
+  'estimate.aiHeading': 'Where the AI fits',
+  'estimate.ai':
+    'Gemini only writes the explanation, using facts our code supplies. It never creates the numbers, and an answer with a number that is not in those facts is replaced by rule-based advice.',
+  'estimate.limitsHeading': 'What these numbers are not',
+  'estimate.limits': 'They are estimates for general guidance, not measurements of your own body or vehicle.',
+} as const;

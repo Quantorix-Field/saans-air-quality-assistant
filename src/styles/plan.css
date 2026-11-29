@@ -1,0 +1,25 @@
+/* Plan page layout */
+
+.plan-section { padding-block: var(--space-8); }
+
+.plan-stack,
+.plan-results { display: flex; flex-direction: column; gap: var(--space-6); }
+
+.plan-header { display: flex; flex-direction: column; gap: var(--space-2); }
+
+.plan-card { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.plan-list {
+  padding-inline-start: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+/* Five outing lengths read better side by side than as a tall column. */
+.plan-choices .form-radio-group {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
+}

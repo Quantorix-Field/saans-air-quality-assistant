@@ -10,7 +10,8 @@ import { ShellFooter } from './ShellFooter.js';
 const TITLE_KEYS: Record<string, MessageKey> = {
   '/': 'shell.title.landing',
   '/app': 'shell.title.today',
-  '/app/plan': 'shell.title.plan',
+    '/app/plan': 'shell.title.plan',
+  '/app/greener': 'shell.title.greener',
   '/app/settings': 'shell.title.settings',
 };
 

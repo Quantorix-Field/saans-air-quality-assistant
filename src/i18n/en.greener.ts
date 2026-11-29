@@ -1,0 +1,26 @@
+/** English strings for the Greener page. Mode names reuse the "profile.commute.*" keys. */
+export const enGreener = {
+  'greener.title': 'Greener commute in {place}',
+  'greener.lead': 'See what a cleaner way to travel changes for the climate and for the air you breathe.',
+  'greener.km': 'One-way distance',
+  'greener.kmOption': '{km} km',
+  'greener.days': 'Days per week',
+  'greener.from': 'How you travel now',
+  'greener.to': 'Cleaner alternative',
+  'greener.impactHeading': 'Your monthly climate impact',
+  'greener.monthlyKm': 'About {km} km a month on this commute.',
+  'greener.fromTo': 'Now {from} kg CO2e a month, after the switch {to} kg.',
+  'greener.saved': 'Switching saves about {kg} kg CO2e a month.',
+  'greener.litres': 'That is about {litres} litres of fuel a month.',
+  'greener.more': 'This choice emits about {kg} kg CO2e more a month.',
+  'greener.noChange': 'This switch does not change your emissions.',
+  'greener.estimateNote': 'Estimate from typical fuel use and emission factors. Your vehicle and route will differ.',
+  'greener.doseHeading': 'What it does to the air you breathe',
+  'greener.tripTime': 'One way takes about {from} minutes now and {to} minutes after the switch.',
+  'greener.doseToday': 'In today’s air, a day’s round trip means breathing in about {from} µg of PM2.5 now and {to} µg after the switch.',
+  'greener.doseUp':
+    'Walking or cycling means breathing harder for longer, so you take in about {ug} µg more PM2.5 a day in this air. Choose a cleaner hour or a quieter route.',
+  'greener.doseDown': 'This switch also lowers your daily PM2.5 dose by about {ug} µg.',
+  'greener.cleanWindow': 'In your cleanest window ({window}) the same trip would be about {ug} µg a day.',
+  'greener.noDose': 'A current PM2.5 reading is needed to estimate the change in your dose.',
+} as const;

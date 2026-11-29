@@ -2,9 +2,9 @@ import { useRef, useState, useEffect, useCallback } from 'react';
 import type { Place } from '../../../shared/schemas.js';
 import { searchPlaces, roundCoord } from '../../data/api.js';
 import { useI18n } from '../../i18n/index.js';
-import type { MessageKey } from '../../i18n/index.js';
+import type { TFn } from '../../i18n/index.js';
+import { placeLabel } from './placeLabel.js';
 
-type TFn = (key: MessageKey, params?: Record<string, string>) => string;
 type SearchStatus = 'idle' | 'loading' | 'results' | 'empty' | 'error';
 
 const GEO_DENIED = 1;
@@ -26,10 +26,6 @@ function buildGeoPlace(pos: GeolocationPosition, t: TFn): Place {
     lat: roundCoord(pos.coords.latitude),
     lon: roundCoord(pos.coords.longitude),
   };
-}
-
-function placeLabel(p: Place): string {
-  return [p.name, p.region, p.country].filter(Boolean).join(', ');
 }
 
 function getStatusText(status: SearchStatus, count: number, t: TFn): string {
@@ -124,6 +120,24 @@ function PlaceResultsList({ results, onPick }: { results: Place[]; onPick: (p: P
   );
 }
 
+function PlaceStatus({ status, count, onRetry, t }: {
+  status: SearchStatus;
+  count: number;
+  onRetry: () => void;
+  t: TFn;
+}) {
+  return (
+    <div className="place-status">
+      <span aria-live="polite" aria-atomic="true">{getStatusText(status, count, t)}</span>
+      {status === 'error' && (
+        <button type="button" className="btn btn-ghost" onClick={onRetry}>
+          {t('place.retry')}
+        </button>
+      )}
+    </div>
+  );
+}
+
 interface Props {
   onSelect: (place: Place) => void;
   nextFocusRef?: React.RefObject<HTMLElement | null>;
@@ -160,14 +174,7 @@ export function PlaceSearch({ onSelect, nextFocusRef }: Props) {
         <input type="checkbox" checked={outsideIndia} onChange={(e) => setOutsideIndia(e.target.checked)} />
         {t('place.outsideIndia')}
       </label>
-      <div className="place-status">
-        <span aria-live="polite" aria-atomic="true">{getStatusText(status, results.length, t)}</span>
-        {status === 'error' && (
-          <button type="button" className="btn btn-ghost" onClick={() => runSearch(query.trim(), outsideIndia)}>
-            {t('place.retry')}
-          </button>
-        )}
-      </div>
+      <PlaceStatus status={status} count={results.length} onRetry={() => runSearch(query.trim(), outsideIndia)} t={t} />
       {status === 'results' && <PlaceResultsList results={results} onPick={handleSelect} />}
       <button type="button" className="btn btn-secondary" onClick={requestLocation} disabled={locating}>
         {locating ? t('place.locating') : t('place.useLocation')}

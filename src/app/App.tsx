@@ -3,6 +3,7 @@ import { AppLayout } from './AppLayout.js';
 import { Shell } from './Shell.js';
 import { AppStateProvider } from './AppState.js';
 import { Landing } from '../features/landing/Landing.js';
+import { Greener } from '../features/greener/Greener.js';
 import { Plan } from '../features/plan/Plan.js';
 import { Today } from '../features/today/Today.js';
 import { Settings } from '../features/settings/Settings.js';
@@ -17,6 +18,7 @@ export function App() {
                      <Route path="/app" element={<AppLayout />}>
             <Route index element={<Today />} />
             <Route path="plan" element={<Plan />} />
+            <Route path="greener" element={<Greener />} />
             <Route path="settings" element={<Settings />} />
           </Route>
           <Route path="*" element={<NotFound />} />

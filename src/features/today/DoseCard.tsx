@@ -4,16 +4,20 @@ import { useI18n } from '../../i18n/index.js';
 interface DoseCardProps {
   dose: DoseComparison;
   hasN95: boolean;
+  /** Overrides the Today heading, for pages that plan a different outing. */
+  heading?: string;
+  /** Overrides the Today note (a 60 minute walk), for pages that plan a different outing. */
+  note?: string;
 }
 
-export function DoseCard({ dose, hasN95 }: DoseCardProps) {
+export function DoseCard({ dose, hasN95, heading, note }: DoseCardProps) {
   const { t } = useI18n();
 
   return (
     <section className="card dose-card" aria-labelledby="dose-heading">
-      <h2 id="dose-heading">{t('today.doseHeading')}</h2>
+            <h2 id="dose-heading">{heading ?? t('today.doseHeading')}</h2>
       <p className="muted-note">
-        {t(hasN95 ? 'today.doseMaskN95' : 'today.doseEstimateNote')}
+        {note ?? t(hasN95 ? 'today.doseMaskN95' : 'today.doseEstimateNote')}
       </p>
 
       <div className="dose-metrics">
